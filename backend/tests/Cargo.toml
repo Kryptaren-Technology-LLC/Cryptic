@@ -1,0 +1,23 @@
+[package]
+name = "cryptic-e2e"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Cryptic end-to-end security tests"
+publish = false
+
+[[test]]
+name = "e2e_security"
+path = "e2e_security.rs"
+
+[dev-dependencies]
+tokio.workspace = true
+axum.workspace = true
+tower.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+core-auth.workspace = true
+api-server.workspace = true
+vpn-gateway.workspace = true

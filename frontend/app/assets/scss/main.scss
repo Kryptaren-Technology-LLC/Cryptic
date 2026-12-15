@@ -1,0 +1,421 @@
+// =============================================================================
+// Cryptic — application layer
+//
+// Everything visual comes from two upstream token systems:
+//   --kr-*       Kryptaren UI Kit  (@kryptaren/ui-kit/styles.css)
+//   --cryptic-*  Cryptic brand kit (assets/css/cryptic-theme.css)
+//
+// This file only holds layout/glue that neither package ships. No colours are
+// hard-coded: brand tokens are mapped onto kit roles so a theme switch moves
+// both systems together.
+// =============================================================================
+
+// --- Brand -> kit bridge -----------------------------------------------------
+// The kit paints surfaces from --kr-*; the brand kit defines the Grafit/Safir
+// palette. Re-point the kit's surface roles at the brand tokens so the whole
+// app renders in Cryptic colours without touching either package.
+:root,
+[data-cryptic-theme='dark'],
+[data-cryptic-theme='light'] {
+  --kr-canvas: var(--cryptic-background);
+  --kr-panel: var(--cryptic-surface);
+  --kr-raised: var(--cryptic-surface-raised);
+  --kr-sidebar: var(--cryptic-surface);
+  --kr-ink: var(--cryptic-text);
+  --kr-weak: var(--cryptic-text-muted);
+  --kr-subtle: var(--cryptic-text-muted);
+  --kr-line: var(--cryptic-divider);
+  --kr-input-line: var(--cryptic-control-border);
+  --kr-line-strong: var(--cryptic-control-border);
+  --kr-focus: var(--cryptic-focus-ring);
+  --kr-success: var(--cryptic-success);
+  --kr-warning: var(--cryptic-warning);
+  --kr-danger: var(--cryptic-critical);
+}
+
+// --- Base --------------------------------------------------------------------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100svh;
+  background: var(--cryptic-background);
+  color: var(--cryptic-text);
+  font-family: var(--kr-font-ui, system-ui, sans-serif);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  max-inline-size: 100%;
+}
+
+a {
+  color: var(--cryptic-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--cryptic-accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cryptic-focus-ring);
+  outline-offset: 2px;
+}
+
+// --- Layout helpers ----------------------------------------------------------
+.cryptic-page {
+  display: grid;
+  gap: 1.5rem;
+  max-inline-size: 78rem;
+}
+
+.cryptic-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.cryptic-stack--tight {
+  gap: 0.5rem;
+}
+
+.cryptic-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cryptic-inline--end {
+  justify-content: flex-end;
+}
+
+.cryptic-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.cryptic-grid--wide {
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+}
+
+.cryptic-form-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.cryptic-muted {
+  color: var(--cryptic-text-muted);
+}
+
+.cryptic-mono {
+  font-family: var(--kr-font-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.cryptic-divider {
+  block-size: 1px;
+  border: 0;
+  background: var(--cryptic-divider);
+}
+
+// --- Auth layout -------------------------------------------------------------
+.cryptic-auth {
+  display: grid;
+  place-items: center;
+  min-block-size: 100svh;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: var(--cryptic-background);
+}
+
+.cryptic-auth__panel {
+  inline-size: min(30rem, 100%);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.cryptic-auth__brand {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.cryptic-auth__tagline {
+  color: var(--cryptic-text-muted);
+  font-size: 0.875rem;
+}
+
+// --- App shell glue ----------------------------------------------------------
+.cryptic-shell__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.45rem 0.75rem;
+}
+
+.cryptic-shell__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: 100%;
+}
+
+.cryptic-shell__header-spacer {
+  margin-inline-start: auto;
+}
+
+.cryptic-shell__account {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0.45rem 0.25rem;
+  border-block-start: 1px solid var(--cryptic-divider);
+}
+
+.cryptic-shell__account-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cryptic-shell__account-detail {
+  color: var(--cryptic-text-muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.cryptic-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+// --- Trust shield ------------------------------------------------------------
+// The shield is a *state indicator*, never an authority grant. Colour is always
+// paired with a text label (cryptic-brand.md).
+.cryptic-trust {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cryptic-trust__shield {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  flex: 0 0 auto;
+}
+
+.cryptic-trust__shield :deep(svg),
+.cryptic-trust__shield svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.cryptic-trust--lg .cryptic-trust__shield {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+}
+
+.cryptic-trust__text {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.cryptic-trust__label {
+  font-weight: 600;
+}
+
+.cryptic-trust__detail {
+  color: var(--cryptic-text-muted);
+  font-size: 0.8125rem;
+}
+
+.cryptic-trust-legend {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--cryptic-text-muted);
+}
+
+// --- Dashboard ---------------------------------------------------------------
+.cryptic-service-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+
+.cryptic-service {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.cryptic-service__meta {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--cryptic-text-muted);
+}
+
+.cryptic-grant {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--cryptic-divider);
+  border-radius: 0.5rem;
+  background: var(--cryptic-surface-raised);
+}
+
+.cryptic-grant__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cryptic-secret-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cryptic-detail-list {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.cryptic-detail {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.cryptic-detail__label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cryptic-text-muted);
+}
+
+.cryptic-detail__value {
+  overflow-wrap: anywhere;
+}
+
+// --- Admin -------------------------------------------------------------------
+.cryptic-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.cryptic-toolbar__grow {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+}
+
+.cryptic-table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cryptic-permission-matrix {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cryptic-permission-matrix__group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.cryptic-permission-matrix__title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cryptic-text-muted);
+}
+
+.cryptic-permission-matrix__items {
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.cryptic-audit-detail {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+}
+
+.cryptic-audit-detail__key {
+  color: var(--cryptic-text-muted);
+}
+
+// --- Profile -----------------------------------------------------------------
+.cryptic-profile__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+// --- Utilities ---------------------------------------------------------------
+.cryptic-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cryptic-scroll-x {
+  overflow-x: auto;
+}
+
+@media (max-width: 56rem) {
+  .cryptic-page {
+    gap: 1.25rem;
+  }
+}

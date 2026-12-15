@@ -1,0 +1,39 @@
+/* Cryptic 1.0 — Grafit / Safir. No runtime dependencies. */
+:root, [data-cryptic-theme="dark"] {
+  color-scheme: dark;
+  --cryptic-background: #101216;
+  --cryptic-surface: #181B22;
+  --cryptic-surface-raised: #20242E;
+  --cryptic-divider: #323945;
+  --cryptic-control-border: #687489;
+  --cryptic-text: #F3F5F9;
+  --cryptic-text-muted: #B2BDCF;
+  --cryptic-accent: #8CA9FF;
+  --cryptic-accent-hover: #A7BCFF;
+  --cryptic-accent-active: #7896F7;
+  --cryptic-on-accent: #101838;
+  --cryptic-focus-ring: #A7BCFF;
+  --cryptic-success: #68D9A5;
+  --cryptic-warning: #FFCA70;
+  --cryptic-critical: #FF929D;
+}
+
+[data-cryptic-theme="light"] {
+  color-scheme: light;
+  --cryptic-background: #F4F5F8;
+  --cryptic-surface: #FFFFFF;
+  --cryptic-surface-raised: #E8ECF3;
+  --cryptic-divider: #D4DAE5;
+  --cryptic-control-border: #687489;
+  --cryptic-text: #161B26;
+  --cryptic-text-muted: #4F5B70;
+  --cryptic-accent: #304FBB;
+  --cryptic-accent-hover: #28449F;
+  --cryptic-accent-active: #223982;
+  --cryptic-on-accent: #FFFFFF;
+  --cryptic-focus-ring: #304FBB;
+  --cryptic-success: #176246;
+  --cryptic-warning: #78500F;
+  --cryptic-critical: #9E2E41;
+}
+
